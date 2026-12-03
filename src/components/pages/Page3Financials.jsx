@@ -16,7 +16,6 @@ import {
   Coins,
   PiggyBank,
   CheckCheck,
-  Scale,
   CalendarCheck,
   FileCheck2,
   Zap,
@@ -251,54 +250,6 @@ export default function Page3Financials({ quotation, settings }) {
                     &#10003; Turnkey Inclusive
                   </span>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          {/* ============================================================== */}
-          {/* COMPARATIVE FINANCIAL YIELD BENCHMARK                          */}
-          {/* ============================================================== */}
-          <div className="p-2 bg-gradient-to-r from-slate-50 via-sky-50/30 to-slate-50 rounded-2xl border border-slate-200">
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-[9px] font-black text-brand-900 uppercase tracking-wide flex items-center gap-1.5">
-                <Scale className="w-3.5 h-3.5 text-sky-600" />
-                Asset Class Benchmark: Rooftop Solar vs Traditional Financial Instruments
-              </span>
-              <span className="text-[7.5px] text-eco-700 bg-eco-50 px-2 py-0.5 rounded-full font-bold border border-eco-200">
-                Highest Risk-Adjusted ROI
-              </span>
-            </div>
-
-            <div className="grid grid-cols-4 gap-2 text-[7.5px]">
-              {/* Asset 1: Solar */}
-              <div className="bg-white p-2 rounded-xl border-2 border-sky-400 shadow-xs relative overflow-hidden">
-                <span className="absolute top-1 right-1 bg-gradient-to-r from-solar-orange to-solar-amber text-white text-[6px] font-black px-1.5 py-0.2 rounded uppercase">
-                  Top Yield
-                </span>
-                <p className="font-black text-brand-900 text-[9px]">Prudence Solar PV</p>
-                <p className="text-eco-600 font-black text-xs mt-0.5">28% – 32% IRR</p>
-                <p className="text-slate-500 text-[6.5px] mt-0.5 leading-tight">100% Tax-free avoided bill &bull; Payback ~{paybackYears} Yrs</p>
-              </div>
-
-              {/* Asset 2: FD */}
-              <div className="bg-white p-2 rounded-xl border border-slate-200 shadow-2xs">
-                <p className="font-bold text-slate-800 text-[8.5px]">Bank Fixed Deposit</p>
-                <p className="text-slate-700 font-bold text-xs mt-0.5">6.8% – 7.2%</p>
-                <p className="text-slate-500 text-[6.5px] mt-0.5 leading-tight">Taxed at slab &bull; Payback 10+ Yrs &bull; Inflation loss</p>
-              </div>
-
-              {/* Asset 3: Mutual Funds */}
-              <div className="bg-white p-2 rounded-xl border border-slate-200 shadow-2xs">
-                <p className="font-bold text-slate-800 text-[8.5px]">Equity Mutual Funds</p>
-                <p className="text-slate-700 font-bold text-xs mt-0.5">12% – 14%</p>
-                <p className="text-slate-500 text-[6.5px] mt-0.5 leading-tight">Subject to market risk &bull; 12.5% LTCG tax &bull; Volatile</p>
-              </div>
-
-              {/* Asset 4: Real Estate */}
-              <div className="bg-white p-2 rounded-xl border border-slate-200 shadow-2xs">
-                <p className="font-bold text-slate-800 text-[8.5px]">Residential Property</p>
-                <p className="text-slate-700 font-bold text-xs mt-0.5">2.5% – 3.2%</p>
-                <p className="text-slate-500 text-[6.5px] mt-0.5 leading-tight">Low rental yield &bull; Highly illiquid &bull; High upkeep</p>
               </div>
             </div>
           </div>
