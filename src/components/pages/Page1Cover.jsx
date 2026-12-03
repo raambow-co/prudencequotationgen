@@ -27,8 +27,6 @@ import {
   Building,
   QrCode,
   Flame,
-  Radio,
-  FileCheck2,
   Headphones
 } from 'lucide-react';
 import { EMBLEMS } from '../../utils/brandLogos';
@@ -198,19 +196,6 @@ export default function Page1Cover({ quotation, settings }) {
                 IS 3043 Grounding
               </span>
             </div>
-          </div>
-
-          {/* Prudence SLA & Support Telemetry */}
-          <div className="p-2.5 rounded-2xl bg-white/5 border border-white/10">
-            <div className="flex items-center gap-1.5 text-solar-warm mb-1">
-              <Radio className="w-3 h-3 text-solar-orange animate-pulse" />
-              <span className="text-[7.5px] font-black uppercase tracking-wider text-slate-200">
-                24/7 Cloud IoT Telemetry
-              </span>
-            </div>
-            <p className="text-[7px] text-slate-300 leading-tight">
-              Real-time daily yield tracking, automated string inverter fault alerts, and 48-hr on-site SLA resolution.
-            </p>
           </div>
         </div>
 
@@ -417,20 +402,6 @@ export default function Page1Cover({ quotation, settings }) {
                   Full National Portal facilitation ensuring direct bank credit (DBT) of ₹78,000 CFA.
                 </p>
               </div>
-            </div>
-          </div>
-
-          {/* Included Engineering Deliverables Package Index */}
-          <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/90 flex items-center justify-between text-[7.5px]">
-            <div className="flex items-center gap-1.5 text-brand-900 font-extrabold uppercase">
-              <FileCheck2 className="w-3.5 h-3.5 text-sky-600" />
-              <span>Project Deliverables Package:</span>
-            </div>
-            <div className="flex items-center gap-2 text-slate-600 font-medium">
-              <span className="bg-white px-2 py-0.5 rounded border border-slate-200 font-semibold">&#10003; 3D Shadow Analysis</span>
-              <span className="bg-white px-2 py-0.5 rounded border border-slate-200 font-semibold">&#10003; Electrical SLD Drawing</span>
-              <span className="bg-white px-2 py-0.5 rounded border border-slate-200 font-semibold">&#10003; DISCOM Sanction Letter</span>
-              <span className="bg-white px-2 py-0.5 rounded border border-slate-200 font-semibold">&#10003; 5-Yr AMC Warranty Card</span>
             </div>
           </div>
         </div>
