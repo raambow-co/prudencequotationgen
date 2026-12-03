@@ -179,9 +179,9 @@ export default function Page3Financials({ quotation, settings }) {
                     <span className="font-bold text-slate-800 text-[10px]">{formatCurrency(gst)}</span>
                   </div>
 
-                  <div className="flex justify-between items-center py-1 bg-slate-50 px-2.5 rounded-xl font-medium border border-slate-200/80 mt-1">
-                    <span className="text-slate-700 font-bold text-[10.5px]">Total Gross Project Cost (Inc. Taxes)</span>
-                    <span className="font-black text-brand-900 text-xs">{formatCurrency(totalGross)}</span>
+                  <div className="flex justify-between items-center py-2 px-3 bg-gradient-to-r from-brand-950 via-brand-900 to-sky-950 text-white rounded-xl shadow-xs border border-brand-800 mt-1.5">
+                    <span className="text-sky-100 font-extrabold text-[11px] tracking-tight">Total Gross Project Cost (Inc. Taxes)</span>
+                    <span className="font-black text-white text-base tracking-tight">{formatCurrency(totalGross)}</span>
                   </div>
                 </div>
               </div>
