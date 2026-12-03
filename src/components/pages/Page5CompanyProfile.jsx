@@ -252,7 +252,7 @@ export default function Page5CompanyProfile({ quotation, settings }) {
               </div>
 
               <div className="pt-1 border-t border-slate-200 text-[6.5px] text-slate-400">
-                End-to-end execution guaranteed within standard 15-day SLA timeline.
+                End-to-end turnkey execution with milestone-tracked project delivery.
               </div>
             </div>
           </div>

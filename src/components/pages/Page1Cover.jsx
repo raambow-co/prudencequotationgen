@@ -14,8 +14,7 @@ import {
   SunMedium, 
   Leaf, 
   Trees, 
-  Clock, 
-  Compass, 
+  Compass,  
   Atom, 
   Sparkles,
   Cpu,
@@ -417,47 +416,6 @@ export default function Page1Cover({ quotation, settings }) {
                 <p className="text-[7.5px] text-slate-500 mt-0.5 leading-tight">
                   Full National Portal facilitation ensuring direct bank credit (DBT) of ₹78,000 CFA.
                 </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Rapid 15-Day Commissioning SLA Stepper */}
-          <div className="p-3 rounded-2xl bg-gradient-to-r from-slate-50 to-white border border-slate-200 shadow-xs">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[8.5px] font-black text-brand-900 uppercase tracking-wider flex items-center gap-1">
-                <Clock className="w-3 h-3 text-solar-orange" />
-                Guaranteed 15-Day Turnkey Commissioning Roadmap
-              </span>
-              <span className="text-[7.5px] font-extrabold text-eco-700 bg-eco-50 px-2 py-0.5 rounded-full border border-eco-200">
-                On-Time Delivery SLA
-              </span>
-            </div>
-
-            <div className="grid grid-cols-5 gap-1.5 text-center text-[7.5px]">
-              <div className="p-2 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                <span className="font-black text-brand-900 block text-[8.5px]">Day 1 - 2</span>
-                <span className="text-slate-700 block font-bold mt-0.5">3D CAD Survey</span>
-                <span className="text-[6.5px] text-slate-400 block">Structure Sizing</span>
-              </div>
-              <div className="p-2 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                <span className="font-black text-sky-700 block text-[8.5px]">Day 3 - 5</span>
-                <span className="text-slate-700 block font-bold mt-0.5">DISCOM Filing</span>
-                <span className="text-[6.5px] text-slate-400 block">Portal Registration</span>
-              </div>
-              <div className="p-2 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                <span className="font-black text-solar-orange block text-[8.5px]">Day 6 - 9</span>
-                <span className="text-slate-700 block font-bold mt-0.5">Material Rigging</span>
-                <span className="text-[6.5px] text-slate-400 block">MMS &amp; Modules</span>
-              </div>
-              <div className="p-2 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                <span className="font-black text-eco-600 block text-[8.5px]">Day 10 - 12</span>
-                <span className="text-slate-700 block font-bold mt-0.5">Electrical Wiring</span>
-                <span className="text-[6.5px] text-slate-400 block">Inverter &amp; 3 Earthing</span>
-              </div>
-              <div className="p-2 rounded-xl bg-gradient-to-r from-brand-900 to-sky-900 text-white shadow-2xs">
-                <span className="font-black text-solar-warm block text-[8.5px]">Day 13 - 15</span>
-                <span className="text-white block font-bold mt-0.5">Grid Sync</span>
-                <span className="text-[6.5px] text-sky-200 block">Net-Meter Live</span>
               </div>
             </div>
           </div>

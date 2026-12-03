@@ -403,7 +403,7 @@ export default function Page3Financials({ quotation, settings }) {
               </div>
               <div className="bg-white p-1.5 rounded-lg border border-slate-200/80">
                 <strong className="text-slate-800 block text-[7.5px] mb-0.5">4. Delivery Timeline</strong>
-                Hardware dispatch within 7 days of advance; complete civil mounting and electrical commissioning within 15 working days.
+                Project execution schedule, civil mounting, and electrical commissioning timeline based on plant capacity &amp; site readiness.
               </div>
               <div className="bg-white p-1.5 rounded-lg border border-slate-200/80">
                 <strong className="text-slate-800 block text-[7.5px] mb-0.5">5. Site Readiness</strong>
