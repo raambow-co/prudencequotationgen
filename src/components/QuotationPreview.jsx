@@ -40,8 +40,8 @@ export default function QuotationPreview({ quotation, settings, onBack, onEdit }
     { id: '1', title: 'Page 1: Cover & Intro' },
     { id: '2', title: 'Page 2: System Spec & BOM' },
     { id: '3', title: 'Page 3: Commercials & Terms' },
-    { id: '4', title: 'Page 4: Portfolio & Showcase' },
-    { id: '5', title: 'Page 5: Company & Connect' },
+    { id: '4', title: 'Page 4: Company & Connect' },
+    { id: '5', title: 'Page 5: Portfolio & Showcase' },
   ];
 
   return (
@@ -196,25 +196,25 @@ export default function QuotationPreview({ quotation, settings, onBack, onEdit }
             </div>
           )}
 
-          {/* Page 4: Dynamic Portfolio & Showcase */}
+          {/* Page 4: Dynamic Company Profile, Scope Matrix & Connect */}
           {(activePage === 'all' || activePage === '4') && (
             <div className="flex flex-col items-center">
               <div className="no-print mb-2 text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
-                <span>Page 4 of 5 &bull; Completed Projects &amp; Field Showcase</span>
-                <span className="px-2 py-0.5 rounded-full bg-eco-50 text-eco-700 border border-eco-200 text-[9px] font-mono font-bold">Track Record &amp; Field Works</span>
-              </div>
-              <Page4Portfolio quotation={quotation} settings={settings} />
-            </div>
-          )}
-
-          {/* Page 5: Dynamic Company Profile, Scope Matrix & Connect */}
-          {(activePage === 'all' || activePage === '5') && (
-            <div className="flex flex-col items-center">
-              <div className="no-print mb-2 text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
-                <span>Page 5 of 5 &bull; Company Credentials, Scope Matrix &amp; Connect</span>
+                <span>Page 4 of 5 &bull; Company Credentials, Scope Matrix &amp; Connect</span>
                 <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300 text-[9px] font-mono font-bold">Corporate Credentials &amp; QR</span>
               </div>
               <Page5CompanyProfile quotation={quotation} settings={settings} />
+            </div>
+          )}
+
+          {/* Page 5: Dynamic Portfolio & Showcase */}
+          {(activePage === 'all' || activePage === '5') && (
+            <div className="flex flex-col items-center">
+              <div className="no-print mb-2 text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                <span>Page 5 of 5 &bull; Completed Projects &amp; Field Showcase</span>
+                <span className="px-2 py-0.5 rounded-full bg-eco-50 text-eco-700 border border-eco-200 text-[9px] font-mono font-bold">Track Record &amp; Field Works</span>
+              </div>
+              <Page4Portfolio quotation={quotation} settings={settings} />
             </div>
           )}
         </div>

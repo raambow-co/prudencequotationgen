@@ -393,7 +393,7 @@ export default function Page4Portfolio({ quotation, settings }) {
           <div className="flex items-center gap-4">
             <span>Portfolio photographs represent actual commissioned installations</span>
             <span className="font-bold text-brand-900 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">
-              Page 4 of 5
+              Page 5 of 5
             </span>
           </div>
         </div>

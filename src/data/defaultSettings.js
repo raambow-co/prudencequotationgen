@@ -173,7 +173,8 @@ export const defaultSettings = {
     panelProduct: "12-Year Comprehensive Manufacturer Product Workmanship Defect Warranty",
     inverterWarranty: "10-Year Standard Manufacturer Repair / Replacement Warranty",
     structureWarranty: "10-Year Structural Integrity & Corrosion Warranty (80µm Hot-Dip Galvanized Iron)",
-    workmanshipAmc: "5-Year Comprehensive Free AMC & Preventive Maintenance by Prudence Solar & Scientific Solutions Pvt. Ltd."
+    workmanshipAmc: "5-Year Comprehensive Free AMC & Preventive Maintenance by Prudence Solar & Scientific Solutions Pvt. Ltd.",
+    customWarranties: []
   },
 
   paymentMilestones: [

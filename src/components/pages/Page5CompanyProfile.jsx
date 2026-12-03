@@ -444,7 +444,7 @@ export default function Page5CompanyProfile({ quotation, settings }) {
           <div className="flex items-center gap-4">
             <span className="text-eco-600 font-bold">Inspired by Science. Powered by Sun.</span>
             <span className="font-bold text-brand-900 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">
-              Page 5 of 5
+              Page 4 of 5
             </span>
           </div>
         </div>

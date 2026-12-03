@@ -1700,11 +1700,33 @@ export default function SettingsView({ currentSettings, onSaveSettings, onResetD
           <div className="space-y-6">
             {/* Warranty Guarantees */}
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-              <div className="border-b border-slate-200 pb-3 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wide">
-                  Warranty &amp; Performance Guarantees
-                </h2>
+              <div className="border-b border-slate-200 pb-3 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                  <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wide">
+                    Warranty &amp; Performance Guarantees
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const currentCustom = Array.isArray(settings.warranties?.customWarranties)
+                      ? settings.warranties.customWarranties
+                      : [];
+                    updateSettings('warranties.customWarranties', [
+                      ...currentCustom,
+                      {
+                        id: `warranty-${Date.now()}`,
+                        title: `Custom Warranty Option ${currentCustom.length + 1}`,
+                        description: ''
+                      }
+                    ]);
+                  }}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-brand-900 bg-brand-50 rounded-lg hover:bg-brand-100 border border-brand-200"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add New Warranty Option</span>
+                </button>
               </div>
 
               <div className="space-y-3 text-xs">
@@ -1747,6 +1769,56 @@ export default function SettingsView({ currentSettings, onSaveSettings, onResetD
                     className="w-full px-3 py-2 rounded-lg border border-slate-300 font-medium"
                   />
                 </div>
+
+                {/* Custom Added Warranty Options */}
+                {Array.isArray(settings.warranties?.customWarranties) && settings.warranties.customWarranties.length > 0 && (
+                  <div className="pt-3 border-t border-slate-200 space-y-3">
+                    <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide block">
+                      Additional Custom Warranty Options
+                    </span>
+                    {settings.warranties.customWarranties.map((cw, idx) => (
+                      <div key={cw.id || idx} className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <input
+                            type="text"
+                            value={cw.title || ''}
+                            onChange={(e) => {
+                              const updated = settings.warranties.customWarranties.map((item, i) =>
+                                i === idx ? { ...item, title: e.target.value } : item
+                              );
+                              updateSettings('warranties.customWarranties', updated);
+                            }}
+                            placeholder="Warranty Title (e.g. Mounting Structure Corrosion Warranty)"
+                            className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-slate-800"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const filtered = settings.warranties.customWarranties.filter((_, i) => i !== idx);
+                              updateSettings('warranties.customWarranties', filtered);
+                            }}
+                            className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors"
+                            title="Remove Warranty Option"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                        <input
+                          type="text"
+                          value={cw.description || ''}
+                          onChange={(e) => {
+                            const updated = settings.warranties.customWarranties.map((item, i) =>
+                              i === idx ? { ...item, description: e.target.value } : item
+                            );
+                            updateSettings('warranties.customWarranties', updated);
+                          }}
+                          placeholder="Enter warranty terms & duration..."
+                          className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-medium"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 

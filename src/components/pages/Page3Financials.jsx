@@ -37,7 +37,7 @@ export default function Page3Financials({ quotation, settings }) {
   const commercials = quotation?.commercials || {};
   const technical = quotation?.technical || {};
   const customer = quotation?.customer || {};
-  const paymentMilestones = quotation?.paymentMilestones || settings?.paymentMilestones || [];
+  const rawMilestones = quotation?.paymentMilestones || settings?.paymentMilestones || [];
 
   const dcKw = parseFloat(technical?.actualDcCapacityKw || technical?.systemCapacityKw || 5.5);
   const annualKwh = technical?.estimatedAnnualUnits || Math.round((technical?.estimatedDailyUnits || (dcKw * 4.25)) * 365);
@@ -52,6 +52,19 @@ export default function Page3Financials({ quotation, settings }) {
   const totalGross = commercials?.totalGrossCost || (priceAfterDiscount + gst);
   const subsidy = commercials?.subsidyAmount !== undefined ? commercials.subsidyAmount : (dcKw <= 2 ? 33000 * dcKw : (dcKw <= 3 ? 78000 : 78000));
   const netPayable = commercials?.netPayable !== undefined ? commercials.netPayable : Math.max(0, totalGross - subsidy);
+
+  // Dynamic Milestone Rule:
+  // Below ₹2,00,000 -> 10% Advance / 80% Material Delivery / 10% Commissioning
+  // ₹2,00,000 & Above -> 20% Advance / 70% Material Delivery / 10% Commissioning
+  const isBelowTwoLakhs = netPayable < 200000;
+  const paymentMilestones = rawMilestones.map((m, idx) => {
+    if (rawMilestones.length === 3) {
+      if (idx === 0) return { ...m, percentage: isBelowTwoLakhs ? 10 : 20 };
+      if (idx === 1) return { ...m, percentage: isBelowTwoLakhs ? 80 : 70 };
+      if (idx === 2) return { ...m, percentage: 10 };
+    }
+    return m;
+  });
 
   // Exact arithmetic: annualKwh * tariff
   const annualSavings = Math.round(technical?.estimatedAnnualSavings || (annualKwh * tariff));
