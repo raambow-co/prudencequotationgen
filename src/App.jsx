@@ -18,8 +18,19 @@ import {
   Sparkles,
   Zap,
   Atom,
-  ChevronRight
+  ChevronRight,
+  Cloud,
+  CloudOff,
+  RefreshCw
 } from 'lucide-react';
+import {
+  subscribeToQuotations,
+  subscribeToSettings,
+  saveQuotationToFirebase,
+  deleteQuotationFromFirebase,
+  saveSettingsToFirebase
+} from './services/firebaseService';
+import { FIREBASE_PROJECT_ID } from './firebase';
 
 const STORAGE_KEY_QUOTES = 'prudence_solar_quotations_v1';
 const STORAGE_KEY_SETTINGS = 'prudence_solar_settings_v1';
@@ -173,6 +184,101 @@ export default function App() {
     }
   }, [settings]);
 
+  // Firebase Cloud Sync State
+  const [firebaseStatus, setFirebaseStatus] = useState('connecting'); // 'connecting' | 'synced' | 'error'
+  const [firebaseError, setFirebaseError] = useState(null);
+
+  // Merge helper for incoming settings from Firestore or localStorage
+  const mergeIncomingSettings = (parsed) => {
+    if (!parsed) return defaultSettings;
+    const companyDetails = (Array.isArray(parsed.companyDetails) && parsed.companyDetails.length > 0)
+      ? parsed.companyDetails
+      : defaultSettings.companyDetails;
+    const defaultCompanyDetailId = parsed.defaultCompanyDetailId || defaultSettings.defaultCompanyDetailId || 'detail-1';
+    const activeCompany = companyDetails.find(d => d.id === defaultCompanyDetailId) || companyDetails[0] || defaultSettings.company;
+
+    return {
+      ...defaultSettings,
+      ...parsed,
+      companyDetails,
+      defaultCompanyDetailId,
+      company: activeCompany,
+      qrPortals: { ...defaultSettings.qrPortals, ...(parsed.qrPortals || {}) },
+      coverPage: { ...defaultSettings.coverPage, ...(parsed.coverPage || {}) },
+      pricing: { ...defaultSettings.pricing, ...(parsed.pricing || {}) },
+      equipmentCatalog: {
+        ...defaultSettings.equipmentCatalog,
+        ...(parsed.equipmentCatalog || {}),
+        panelBrands: (Array.isArray(parsed.equipmentCatalog?.panelBrands) && parsed.equipmentCatalog.panelBrands.length > 0)
+          ? parsed.equipmentCatalog.panelBrands
+          : defaultSettings.equipmentCatalog.panelBrands,
+        inverterBrands: (Array.isArray(parsed.equipmentCatalog?.inverterBrands) && parsed.equipmentCatalog.inverterBrands.length > 0)
+          ? parsed.equipmentCatalog.inverterBrands
+          : defaultSettings.equipmentCatalog.inverterBrands,
+        structureTypes: (Array.isArray(parsed.equipmentCatalog?.structureTypes) && parsed.equipmentCatalog.structureTypes.length > 0)
+          ? parsed.equipmentCatalog.structureTypes
+          : defaultSettings.equipmentCatalog.structureTypes,
+        structureSpecs: { ...defaultSettings.equipmentCatalog.structureSpecs, ...(parsed.equipmentCatalog?.structureSpecs || {}) },
+        electricalSpecs: { ...defaultSettings.equipmentCatalog.electricalSpecs, ...(parsed.equipmentCatalog?.electricalSpecs || {}) }
+      },
+      warranties: { ...defaultSettings.warranties, ...(parsed.warranties || {}) },
+      paymentMilestones: (Array.isArray(parsed.paymentMilestones) && parsed.paymentMilestones.length > 0)
+        ? parsed.paymentMilestones
+        : defaultSettings.paymentMilestones,
+      authorization: { ...defaultSettings.authorization, ...(parsed.authorization || {}) },
+      omAssurance: { ...defaultSettings.omAssurance, ...(parsed.omAssurance || {}) },
+      portfolioWorks: {
+        ...defaultSettings.portfolioWorks,
+        ...(parsed.portfolioWorks || {}),
+        metrics: { ...defaultSettings.portfolioWorks.metrics, ...(parsed.portfolioWorks?.metrics || {}) },
+        projects: (Array.isArray(parsed.portfolioWorks?.projects) && parsed.portfolioWorks.projects.length > 0)
+          ? parsed.portfolioWorks.projects
+          : defaultSettings.portfolioWorks.projects,
+        extraShowcase: (Array.isArray(parsed.portfolioWorks?.extraShowcase) && parsed.portfolioWorks.extraShowcase.length > 0)
+          ? parsed.portfolioWorks.extraShowcase
+          : defaultSettings.portfolioWorks.extraShowcase
+      },
+      executionRoadmap: (Array.isArray(parsed.executionRoadmap) && parsed.executionRoadmap.length > 0)
+        ? parsed.executionRoadmap
+        : defaultSettings.executionRoadmap,
+      scopeOfWorkMatrix: (Array.isArray(parsed.scopeOfWorkMatrix) && parsed.scopeOfWorkMatrix.length > 0)
+        ? parsed.scopeOfWorkMatrix
+        : defaultSettings.scopeOfWorkMatrix
+    };
+  };
+
+  // Subscribe to Firebase Firestore Real-time Database
+  useEffect(() => {
+    const unsubQuotes = subscribeToQuotations(
+      quotations,
+      (cloudQuotes) => {
+        setQuotations(cloudQuotes);
+      },
+      (status, err) => {
+        setFirebaseStatus(status);
+        setFirebaseError(err ? (err.message || String(err)) : null);
+      }
+    );
+
+    const unsubSettings = subscribeToSettings(
+      settings,
+      (cloudSettings) => {
+        setSettings(mergeIncomingSettings(cloudSettings));
+      },
+      (status, err) => {
+        if (status === 'error') {
+          setFirebaseStatus('error');
+          setFirebaseError(err ? (err.message || String(err)) : null);
+        }
+      }
+    );
+
+    return () => {
+      unsubQuotes?.();
+      unsubSettings?.();
+    };
+  }, []);
+
   // Handlers
   const handleNewQuote = (presetKw = null) => {
     if (presetKw) {
@@ -262,7 +368,7 @@ export default function App() {
     setView('preview');
   };
 
-  const handleDuplicateQuote = (quote) => {
+  const handleDuplicateQuote = async (quote) => {
     const cloned = {
       ...JSON.parse(JSON.stringify(quote)),
       id: `quote-${Date.now()}`,
@@ -275,19 +381,37 @@ export default function App() {
       }
     };
     setQuotations(prev => [cloned, ...prev]);
+    try {
+      setFirebaseStatus('connecting');
+      await saveQuotationToFirebase(cloned);
+      setFirebaseStatus('synced');
+    } catch (err) {
+      console.error('Failed to duplicate quotation in Firebase:', err);
+      setFirebaseStatus('error');
+      setFirebaseError(err?.message || String(err));
+    }
   };
 
-  const handleDeleteQuote = (quoteId) => {
+  const handleDeleteQuote = async (quoteId) => {
     if (window.confirm('Are you sure you want to delete this solar proposal?')) {
       setQuotations(prev => prev.filter(q => q.id !== quoteId));
       if (currentQuotation?.id === quoteId) {
         setCurrentQuotation(null);
         setView('dashboard');
       }
+      try {
+        setFirebaseStatus('connecting');
+        await deleteQuotationFromFirebase(quoteId);
+        setFirebaseStatus('synced');
+      } catch (err) {
+        console.error('Failed to delete quotation from Firebase:', err);
+        setFirebaseStatus('error');
+        setFirebaseError(err?.message || String(err));
+      }
     }
   };
 
-  const handleSaveQuote = (savedData) => {
+  const handleSaveQuote = async (savedData) => {
     setQuotations(prev => {
       const exists = prev.some(q => q.id === savedData.id);
       if (exists) {
@@ -298,15 +422,42 @@ export default function App() {
     });
     setCurrentQuotation(savedData);
     setView('preview');
+    try {
+      setFirebaseStatus('connecting');
+      await saveQuotationToFirebase(savedData);
+      setFirebaseStatus('synced');
+    } catch (err) {
+      console.error('Failed to save quotation to Firebase:', err);
+      setFirebaseStatus('error');
+      setFirebaseError(err?.message || String(err));
+    }
   };
 
-  const handleSaveSettings = (newSettings) => {
+  const handleSaveSettings = async (newSettings) => {
     setSettings(newSettings);
+    try {
+      setFirebaseStatus('connecting');
+      await saveSettingsToFirebase(newSettings);
+      setFirebaseStatus('synced');
+    } catch (err) {
+      console.error('Failed to save settings to Firebase:', err);
+      setFirebaseStatus('error');
+      setFirebaseError(err?.message || String(err));
+    }
   };
 
-  const handleResetSettings = () => {
+  const handleResetSettings = async () => {
     if (window.confirm('Reset all pricing and company settings to Prudence default values?')) {
       setSettings(defaultSettings);
+      try {
+        setFirebaseStatus('connecting');
+        await saveSettingsToFirebase(defaultSettings);
+        setFirebaseStatus('synced');
+      } catch (err) {
+        console.error('Failed to reset settings in Firebase:', err);
+        setFirebaseStatus('error');
+        setFirebaseError(err?.message || String(err));
+      }
     }
   };
 
@@ -362,6 +513,35 @@ export default function App() {
 
           {/* Navigation Controls */}
           <div className="flex items-center gap-2.5">
+            {/* Firebase Cloud Sync Indicator */}
+            {firebaseStatus === 'synced' && (
+              <div
+                className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-eco-50 text-eco-700 border border-eco-200 text-[11px] font-bold"
+                title={`Connected to Firebase project: ${FIREBASE_PROJECT_ID}`}
+              >
+                <Cloud className="w-3.5 h-3.5 text-eco-600" />
+                <span>Firebase Synced</span>
+              </div>
+            )}
+            {firebaseStatus === 'connecting' && (
+              <div className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">
+                <RefreshCw className="w-3.5 h-3.5 text-amber-600 animate-spin" />
+                <span>Syncing...</span>
+              </div>
+            )}
+            {firebaseStatus === 'error' && (
+              <a
+                href={`https://console.firebase.google.com/project/${FIREBASE_PROJECT_ID}/firestore`}
+                target="_blank"
+                rel="noreferrer"
+                className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold hover:bg-rose-100 transition-colors"
+                title={firebaseError || 'Click to enable Cloud Firestore in Firebase Console'}
+              >
+                <CloudOff className="w-3.5 h-3.5 text-rose-600" />
+                <span>Enable Firestore</span>
+              </a>
+            )}
+
             <div className="bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80 flex items-center gap-1">
               <button
                 onClick={() => setView('dashboard')}
