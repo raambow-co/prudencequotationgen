@@ -293,12 +293,19 @@ export default function App() {
         annualSavings: metrics.annualSavings
       });
 
+      const activeDetail = settings?.companyDetails?.find(d => d.id === settings?.defaultCompanyDetailId)
+        || settings?.companyDetails?.[0]
+        || settings?.company;
+
       const template = {
         id: `quote-${Date.now()}`,
         quotationNumber: generateQuotationNumber(),
         date: new Date().toISOString().split('T')[0],
         validityDays: 30,
         status: 'Draft',
+        companyDetailId: activeDetail?.id || settings?.defaultCompanyDetailId || 'detail-1',
+        company: activeDetail,
+        authorization: activeDetail?.authorization || settings?.authorization,
         customer: {
           name: '',
           companyName: '',

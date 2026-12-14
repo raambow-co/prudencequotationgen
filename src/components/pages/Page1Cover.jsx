@@ -81,15 +81,15 @@ export default function Page1Cover({ quotation, settings }) {
             </div>
 
             <div className="text-center mt-3">
-              <h1 className="text-lg font-black tracking-wider text-white uppercase font-display leading-tight">
-                PRUDENCE
+              <h1 className="text-sm font-black tracking-wider text-white uppercase font-display leading-snug px-1">
+                {company?.name || 'PRUDENCE SOLAR & SCIENTIFIC SOLUTIONS'}
               </h1>
-              <p className="text-[9px] font-extrabold uppercase tracking-widest text-sky-300 mt-0.5">
-                Solar &amp; Scientific Solutions
+              <p className="text-[8.5px] font-bold uppercase tracking-wider text-sky-300 mt-1">
+                {company?.legalName || 'Prudence Solar & Scientific Solutions Pvt. Ltd.'}
               </p>
-              <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[7.5px] text-eco-300 font-bold uppercase tracking-wide">
+              <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[7px] text-eco-300 font-bold uppercase tracking-wide">
                 <span className="w-1.5 h-1.5 rounded-full bg-eco-400 animate-pulse" />
-                <span>Inspired by Science</span>
+                <span>{company?.tagline || 'Inspired by Science. Powered by Sun.'}</span>
               </div>
             </div>
           </div>
@@ -412,7 +412,7 @@ export default function Page1Cover({ quotation, settings }) {
             <span className="font-bold text-brand-900">{company.legalName || 'Prudence Solar & Scientific Solutions Pvt. Ltd.'}</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-eco-600 font-semibold">Inspired by Science. Powered by Sun.</span>
+            <span className="text-eco-600 font-semibold">{company?.tagline || 'Inspired by Science. Powered by Sun.'}</span>
             <span className="font-bold text-brand-900 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">
               Page 1 of 5
             </span>
