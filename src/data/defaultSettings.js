@@ -65,22 +65,6 @@ export const defaultSettings = {
   company: defaultCompanyDetails[0],
   
   qrPortals: {
-    facebook: {
-      title: "Facebook",
-      handle: "@prudencesolar",
-      badge: "Community",
-      actionText: "Scan to Follow",
-      url: "https://facebook.com/prudencesolar",
-      image: "/assets/qr/fb-qr.jpeg"
-    },
-    instagram: {
-      title: "Instagram",
-      handle: "@prudencesolar",
-      badge: "Live Projects",
-      actionText: "Scan to View",
-      url: "https://instagram.com/prudencesolar",
-      image: "/assets/qr/insta-qr.jpeg"
-    },
     website: {
       title: "Official Portal",
       handle: "prudencesolar.com",
@@ -89,13 +73,29 @@ export const defaultSettings = {
       url: "https://www.prudencesolar.com",
       image: "/assets/qr/web-qr.jpeg"
     },
+    facebook: {
+      title: "Facebook",
+      handle: "Prudence Solar",
+      badge: "Community",
+      actionText: "Scan to Follow",
+      url: "https://www.facebook.com/people/Prudence-Solar/61596898931453/",
+      image: "/assets/qr/fb-qr.jpeg"
+    },
     googleMaps: {
       title: "Google Maps",
-      handle: "Prudence Tech HQ",
+      handle: "Prudence HQ",
       badge: "HQ Navigation",
       actionText: "Scan for Route",
-      url: "https://maps.google.com/?q=Prudence+Solar+Solutions",
+      url: "https://maps.app.goo.gl/ovqNHYAEoUffpJ7S8",
       image: "/assets/qr/loc-qr.jpeg"
+    },
+    instagram: {
+      title: "Instagram",
+      handle: "@prudence_solar",
+      badge: "Live Projects",
+      actionText: "Scan to View",
+      url: "https://www.instagram.com/prudence_solar",
+      image: "/assets/qr/insta-qr.jpeg"
     }
   },
 
