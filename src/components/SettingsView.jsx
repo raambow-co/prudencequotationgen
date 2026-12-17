@@ -226,6 +226,39 @@ export default function SettingsView({ currentSettings, onSaveSettings, onResetD
     }));
   };
 
+  // Helper to resize & store signature/stamp image as lightweight transparent PNG data URL
+  const handleAuthImageUpload = (field, file) => {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const MAX_SIZE = 420;
+        let width = img.width;
+        let height = img.height;
+        if (width > MAX_SIZE || height > MAX_SIZE) {
+          if (width > height) {
+            height = Math.round((height * MAX_SIZE) / width);
+            width = MAX_SIZE;
+          } else {
+            width = Math.round((width * MAX_SIZE) / height);
+            height = MAX_SIZE;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        const compressedDataUrl = canvas.toDataURL('image/png', 0.9);
+        updateCurrentDetail(field, compressedDataUrl);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
   // Helper updater
   const updateSettings = (path, value) => {
     setSettings(prev => {
@@ -838,6 +871,107 @@ export default function SettingsView({ currentSettings, onSaveSettings, onResetD
                     onChange={(e) => updateCurrentDetail('authorization.stampBottom', e.target.value)}
                     className="w-full px-3 py-2 font-mono text-xs rounded-lg border border-slate-300"
                   />
+                </div>
+              </div>
+
+              {/* Signature & Rubber Stamp Image Uploads */}
+              <div className="pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                {/* Signature Upload */}
+                <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="font-bold text-slate-800 block">Authorized Signature Image</span>
+                      <span className="text-[10.5px] text-slate-500">Transparent PNG or JPG (prints above signatory name on Page 3)</span>
+                    </div>
+                    {currentDetail?.authorization?.signatureImage && (
+                      <button
+                        type="button"
+                        onClick={() => updateCurrentDetail('authorization.signatureImage', '')}
+                        className="text-[11px] font-bold text-rose-600 hover:text-rose-700 bg-rose-50 px-2 py-1 rounded-lg border border-rose-200"
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <div className="w-28 h-14 rounded-lg bg-white border border-dashed border-slate-300 flex items-center justify-center p-1 overflow-hidden shrink-0">
+                      {currentDetail?.authorization?.signatureImage ? (
+                        <img
+                          src={currentDetail.authorization.signatureImage}
+                          alt="Signature Preview"
+                          className="max-w-full max-h-full object-contain"
+                        />
+                      ) : (
+                        <span className="text-[10px] text-slate-400 text-center">No signature</span>
+                      )}
+                    </div>
+
+                    <label className="flex-1 cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-brand-900 bg-white hover:bg-brand-50 border border-slate-300 hover:border-brand-400 transition-colors">
+                      <Camera className="w-3.5 h-3.5 text-brand-700" />
+                      <span>{currentDetail?.authorization?.signatureImage ? 'Change Signature' : 'Upload Signature'}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          if (e.target.files?.[0]) {
+                            handleAuthImageUpload('authorization.signatureImage', e.target.files[0]);
+                          }
+                          e.target.value = '';
+                        }}
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                {/* Official Stamp Upload */}
+                <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="font-bold text-slate-800 block">Official Rubber Stamp Image</span>
+                      <span className="text-[10.5px] text-slate-500">Transparent PNG or JPG (replaces default vector stamp on Page 3)</span>
+                    </div>
+                    {currentDetail?.authorization?.stampImage && (
+                      <button
+                        type="button"
+                        onClick={() => updateCurrentDetail('authorization.stampImage', '')}
+                        className="text-[11px] font-bold text-rose-600 hover:text-rose-700 bg-rose-50 px-2 py-1 rounded-lg border border-rose-200"
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <div className="w-16 h-16 rounded-lg bg-white border border-dashed border-slate-300 flex items-center justify-center p-1 overflow-hidden shrink-0">
+                      {currentDetail?.authorization?.stampImage ? (
+                        <img
+                          src={currentDetail.authorization.stampImage}
+                          alt="Stamp Preview"
+                          className="max-w-full max-h-full object-contain"
+                        />
+                      ) : (
+                        <span className="text-[10px] text-slate-400 text-center">Default Vector</span>
+                      )}
+                    </div>
+
+                    <label className="flex-1 cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-brand-900 bg-white hover:bg-brand-50 border border-slate-300 hover:border-brand-400 transition-colors">
+                      <Camera className="w-3.5 h-3.5 text-brand-700" />
+                      <span>{currentDetail?.authorization?.stampImage ? 'Change Stamp' : 'Upload Stamp'}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          if (e.target.files?.[0]) {
+                            handleAuthImageUpload('authorization.stampImage', e.target.files[0]);
+                          }
+                          e.target.value = '';
+                        }}
+                      />
+                    </label>
+                  </div>
                 </div>
               </div>
             </div>

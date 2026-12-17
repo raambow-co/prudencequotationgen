@@ -399,24 +399,34 @@ export default function Page3Financials({ quotation, settings }) {
                 </div>
               </div>
 
-              {/* Prudence Official Authorization with Dual-Ring Stamp */}
+              {/* Prudence Official Authorization with Stamp & Signature */}
               <div className="p-2.5 bg-white border border-slate-200 rounded-2xl relative overflow-hidden flex flex-col justify-between shadow-xs">
-                {/* Official Prudence Rubber Stamp Vector Overlay */}
-                <div className="absolute right-3 top-1 pointer-events-none select-none opacity-85">
-                  <div className="w-16 h-16 rounded-full border-2 border-brand-900/80 p-0.5 flex items-center justify-center transform rotate-[-8deg]">
-                    <div className="w-full h-full rounded-full border border-dashed border-sky-600/80 flex flex-col items-center justify-center p-1 text-center bg-brand-50/50">
-                      <span className="text-[3.5px] font-black uppercase text-brand-900 tracking-wider">
-                        {auth.stampTop || '★ PRUDENCE SOLAR & SCIENTIFIC SOLUTIONS ★'}
-                      </span>
-                      <span className="text-[5.5px] font-extrabold text-sky-700 my-0.2">
-                        {auth.stampCenter || 'AUTHORIZED'}
-                      </span>
-                      <span className="text-[3.5px] font-bold uppercase text-eco-700 tracking-wider">
-                        {auth.stampBottom || 'TECHNICAL EPC DIVISION'}
-                      </span>
+                {/* Official Prudence Rubber Stamp (Uploaded Image or Vector Overlay) */}
+                {auth.stampImage ? (
+                  <div className="absolute right-3 top-1.5 pointer-events-none select-none opacity-90">
+                    <img
+                      src={auth.stampImage}
+                      alt="Official Company Stamp"
+                      className="w-16 h-16 object-contain"
+                    />
+                  </div>
+                ) : (
+                  <div className="absolute right-3 top-1 pointer-events-none select-none opacity-85">
+                    <div className="w-16 h-16 rounded-full border-2 border-brand-900/80 p-0.5 flex items-center justify-center transform rotate-[-8deg]">
+                      <div className="w-full h-full rounded-full border border-dashed border-sky-600/80 flex flex-col items-center justify-center p-1 text-center bg-brand-50/50">
+                        <span className="text-[3.5px] font-black uppercase text-brand-900 tracking-wider">
+                          {auth.stampTop || '★ PRUDENCE SOLAR & SCIENTIFIC SOLUTIONS ★'}
+                        </span>
+                        <span className="text-[5.5px] font-extrabold text-sky-700 my-0.2">
+                          {auth.stampCenter || 'AUTHORIZED'}
+                        </span>
+                        <span className="text-[3.5px] font-bold uppercase text-eco-700 tracking-wider">
+                          {auth.stampBottom || 'TECHNICAL EPC DIVISION'}
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
 
                 <div>
                   <div className="flex items-center justify-between mb-0.5">
@@ -425,9 +435,18 @@ export default function Page3Financials({ quotation, settings }) {
                       &#10003; {auth.approvedBadge || 'Approved & Verified'}
                     </span>
                   </div>
-                  <p className="text-[7.5px] text-slate-500 leading-relaxed mb-2.5">
+                  <p className="text-[7.5px] text-slate-500 leading-relaxed mb-1.5 pr-16">
                     {auth.division || 'Technical Engineering & Commercial Projects Division'}. Registered DISCOM Partner.
                   </p>
+                  {auth.signatureImage && (
+                    <div className="mb-1">
+                      <img
+                        src={auth.signatureImage}
+                        alt="Authorized Signature"
+                        className="h-7 max-w-[130px] object-contain"
+                      />
+                    </div>
+                  )}
                 </div>
 
                 <div className="border-t border-dashed border-slate-300 pt-1.5 flex justify-between text-[7.5px] text-slate-600">
