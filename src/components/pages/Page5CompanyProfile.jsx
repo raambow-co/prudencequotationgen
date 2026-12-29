@@ -90,7 +90,8 @@ export default function Page5CompanyProfile({ quotation, settings }) {
               </div>
             </div>
             <div className="text-right text-[9px] text-slate-500">
-              <span className="font-mono font-bold text-brand-900">GSTIN: {company?.gstin || '36AAPCP4819K1ZM'}</span>
+              <span className="font-mono font-bold text-brand-900 block">Ref: {quotation?.quotationNumber || 'PRU-SOL-2026-0001'}</span>
+              <span className="font-mono text-[8px] text-slate-400 block">GSTIN: {company?.gstin || '36AAPCP4819K1ZM'}</span>
             </div>
           </div>
 

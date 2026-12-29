@@ -478,15 +478,15 @@ export default function Dashboard({
                         {/* Commercials */}
                         <td className="py-4 px-5">
                           <span className="font-extrabold text-slate-900 block text-sm">
-                            {formatCurrency(q.commercials?.netPayable)}
+                            {formatCurrency(q.commercials?.totalGrossCost || q.commercials?.netPayable)}
                           </span>
                           {q.commercials?.subsidyAmount > 0 ? (
                             <span className="inline-block text-[10px] text-solar-amber font-bold bg-solar-subtle px-2 py-0.5 rounded-md border border-solar-border mt-1">
-                              PM Surya Ghar: {formatCurrency(q.commercials.subsidyAmount)}
+                              Subsidy: {formatCurrency(q.commercials.subsidyAmount)} &bull; Net: {formatCurrency(q.commercials?.netPayable)}
                             </span>
                           ) : (
                             <span className="text-[10px] text-slate-400 block mt-1">
-                              Gross: {formatCurrency(q.commercials?.totalGrossCost)}
+                              Full Turnkey (Inc. Taxes)
                             </span>
                           )}
                         </td>

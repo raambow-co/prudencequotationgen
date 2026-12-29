@@ -37,6 +37,7 @@ export default function Page1Cover({ quotation, settings }) {
     || settings?.companyDetails?.find(d => d.id === quotation?.companyDetailId) 
     || settings?.company 
     || {};
+  const cover = settings?.coverPage || {};
   const customer = quotation?.customer || {};
   const technical = quotation?.technical || {};
   const commercials = quotation?.commercials || {};
@@ -224,7 +225,7 @@ export default function Page1Cover({ quotation, settings }) {
           <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
             <div>
               <span className="text-[8px] font-mono uppercase tracking-wider text-slate-400 font-bold">
-                DOCUMENT IDENTIFIER
+                QUOTATION NO.
               </span>
               <p className="text-xs font-black text-brand-900 font-mono mt-0.5">
                 {quotation?.quotationNumber || 'PRU-SOL-2026-0001'}
@@ -237,11 +238,11 @@ export default function Page1Cover({ quotation, settings }) {
               </span>
               <span className="text-slate-300">&bull;</span>
               <span className="text-[8.5px] font-bold text-eco-700 bg-eco-50 border border-eco-200 px-2 py-0.5 rounded-full">
-                Validity: 30 Days
+                Validity: {quotation?.validityDays || 30} Days
               </span>
               <span className="text-slate-300">&bull;</span>
               <span className="text-[8.5px] font-bold text-brand-900 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-full">
-                DISCOM Empanelled
+                {cover.badge2 || 'DISCOM Empanelled'}
               </span>
             </div>
           </div>
@@ -250,34 +251,29 @@ export default function Page1Cover({ quotation, settings }) {
           <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-50 via-sky-50/40 to-slate-50 border border-slate-200 shadow-xs relative overflow-hidden">
             <div className="flex items-center gap-1.5 text-sky-700 text-[8.5px] font-black uppercase tracking-wider mb-1">
               <Atom className="w-3.5 h-3.5 text-solar-orange animate-spin-slow" />
-              <span>Scientific Clean-Tech Turnkey Proposal</span>
+              <span>{cover.badge1 || 'Grid-Interactive Solar PV System'}</span>
             </div>
             
-            <h2 className="text-xl font-black text-brand-900 tracking-tight leading-snug font-display">
-              HIGH-YIELD ON-GRID ROOFTOP SOLAR PV SYSTEM
+            <h2 className="text-xl font-black text-brand-900 tracking-tight leading-snug font-display uppercase">
+              {cover.heroTitle || 'Techno-Commercial Solar Proposal'}
             </h2>
             <p className="text-[9.5px] text-slate-600 mt-1 leading-relaxed">
-              Engineered for maximum kilowatt-hour generation, zero statutory friction, and optimal capital payback under State DISCOM Net-Metering &amp; PM Surya Ghar Muft Bijli Yojana.
+              {cover.heroSubtitle || 'Engineered with scientific precision for maximum energy harvest, structural resilience, and long-term utility bill savings.'}
             </p>
 
-            {/* 4 Key Badges */}
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-[8px]">
-              <span className="px-2.5 py-1 rounded-xl bg-white border border-slate-200 font-bold text-brand-900 shadow-2xs flex items-center gap-1">
-                <Cpu className="w-2.5 h-2.5 text-sky-600" />
-                <span>Tier-1 Bi-facial TOPCon Modules</span>
-              </span>
-              <span className="px-2.5 py-1 rounded-xl bg-white border border-slate-200 font-bold text-brand-900 shadow-2xs flex items-center gap-1">
-                <Zap className="w-2.5 h-2.5 text-solar-orange" />
-                <span>Smart Dual-MPPT IoT Inverter</span>
-              </span>
-              <span className="px-2.5 py-1 rounded-xl bg-white border border-slate-200 font-bold text-brand-900 shadow-2xs flex items-center gap-1">
-                <ShieldCheck className="w-2.5 h-2.5 text-eco-600" />
-                <span>25-Yr Performance Guarantee</span>
-              </span>
-              <span className="px-2.5 py-1 rounded-xl bg-white border border-slate-200 font-bold text-brand-900 shadow-2xs flex items-center gap-1">
-                <CheckCheck className="w-2.5 h-2.5 text-sky-700" />
-                <span>Turnkey DISCOM Metering</span>
-              </span>
+            {/* Key Capabilities (Synced from Settings -> Cover Page & Hero) */}
+            <div className="mt-3 grid grid-cols-2 gap-1.5 text-[7.5px]">
+              {(Array.isArray(cover.features) && cover.features.length > 0 ? cover.features : [
+                "Tier-1 BloombergNEF Rated High-Efficiency PV Modules",
+                "Smart Grid-Tie Inverter with Real-Time Wi-Fi IoT Cloud Telemetry",
+                "Hot-Dip Galvanized Structure (Wind Resistance up to 150 km/h)",
+                "Turnkey DISCOM Net-Metering Documentation & Portal Liaison"
+              ]).slice(0, 6).map((feat, idx) => (
+                <span key={idx} className="px-2.5 py-1 rounded-xl bg-white border border-slate-200 font-bold text-brand-900 shadow-2xs flex items-center gap-1.5">
+                  <CheckCircle2 className="w-2.5 h-2.5 text-eco-600 shrink-0" />
+                  <span className="truncate">{feat}</span>
+                </span>
+              ))}
             </div>
           </div>
 

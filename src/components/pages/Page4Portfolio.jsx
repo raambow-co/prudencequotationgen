@@ -134,6 +134,10 @@ export default function Page4Portfolio({ quotation, settings }) {
             </div>
             
             <div className="flex items-center gap-3">
+              <div className="text-right text-[9px] text-slate-500">
+                <span className="font-mono font-bold text-brand-900 block">Ref: {quotation?.quotationNumber || 'PRU-SOL-2026-0001'}</span>
+                <span className="text-[8px] text-slate-400 block">Verified Installations</span>
+              </div>
               <img src={EMBLEMS.pmSuryaGhar} alt="PM Surya Ghar" className="h-7 object-contain hidden sm:block" />
               <img src={EMBLEMS.mnre} alt="MNRE" className="h-7 object-contain" />
             </div>

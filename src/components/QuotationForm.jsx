@@ -1551,9 +1551,15 @@ export default function QuotationForm({ initialData, settings, onSave, onCancel,
 
             {/* Financial Highlights */}
             <div className="mt-3.5 space-y-2 text-xs">
-              <div className="flex justify-between items-center py-1 border-b border-slate-100">
-                <span className="text-slate-500">Gross Turnkey EPC Cost:</span>
-                <span className="font-bold text-slate-800">{formatCurrency(formData.commercials.totalGrossCost)}</span>
+              {/* Primary Highlight: Full Turnkey Project Cost */}
+              <div className="p-3 bg-gradient-to-r from-brand-900 to-sky-900 text-white rounded-xl shadow-xs">
+                <span className="text-[9.5px] uppercase font-black tracking-wider text-sky-200 block">
+                  Full Turnkey Project Cost (Inc. Taxes)
+                </span>
+                <span className="text-2xl font-black tracking-tight block">
+                  {formatCurrency(formData.commercials.totalGrossCost)}
+                </span>
+                <span className="text-[8.5px] text-slate-300">Total gross EPC quotation value</span>
               </div>
 
               {formData.commercials.subsidyAmount > 0 && (
@@ -1563,15 +1569,9 @@ export default function QuotationForm({ initialData, settings, onSave, onCancel,
                 </div>
               )}
 
-              {/* Net Investment Card */}
-              <div className="p-3 bg-gradient-to-r from-brand-900 to-sky-900 text-white rounded-xl shadow-xs">
-                <span className="text-[9.5px] uppercase font-black tracking-wider text-sky-200 block">
-                  Net Effective Investment
-                </span>
-                <span className="text-xl font-black tracking-tight block">
-                  {formatCurrency(formData.commercials.netPayable)}
-                </span>
-                <span className="text-[8.5px] text-slate-300">Actual client out-of-pocket post subsidy</span>
+              <div className="flex justify-between items-center py-1 border-b border-slate-100">
+                <span className="text-slate-500">Net Outlay (Post Subsidy):</span>
+                <span className="font-bold text-slate-800">{formatCurrency(formData.commercials.netPayable)}</span>
               </div>
 
               {/* Annual Savings & Payback Bento */}

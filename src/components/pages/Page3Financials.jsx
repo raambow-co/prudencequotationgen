@@ -205,65 +205,65 @@ export default function Page3Financials({ quotation, settings }) {
               </div>
             </div>
 
-            {/* PILLAR 2: PM SURYA GHAR SUBSIDY & NET INVESTMENT (6 COLS) */}
+            {/* PILLAR 2: FULL PROJECT VALUE & SUBSIDY SUMMARY (6 COLS) */}
             <div className="col-span-6 flex flex-col justify-between gap-2">
-              {/* Central CFA Subsidy Card */}
-              {subsidy > 0 && (
-                <div className="p-2.5 rounded-2xl bg-gradient-to-r from-solar-subtle via-amber-50 to-solar-subtle border-2 border-solar-border shadow-xs flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <img 
-                      src={EMBLEMS.pmSuryaGhar} 
-                      alt="PM Surya Ghar" 
-                      className="h-9 object-contain shrink-0" 
-                    />
-                    <div>
-                      <span className="text-[9.5px] font-black text-amber-950 uppercase block">
-                        PM Surya Ghar: Central Govt. CFA
-                      </span>
-                      <span className="text-[7.5px] text-amber-800 font-medium block">
-                        Direct Benefit Transfer (DBT) directly to client bank
-                      </span>
-                      <span className="text-[7px] text-eco-700 font-bold mt-0.5 block">
-                        &#10003; 100% Facilitation by Prudence Team
-                      </span>
-                    </div>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <span className="text-sm font-black text-solar-amber block">
-                      - {formatCurrency(subsidy)}
-                    </span>
-                    <span className="text-[6.5px] text-amber-700 font-bold uppercase block">
-                      Central Subsidy
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              {/* Net Customer Outlay Card */}
+              {/* Primary Highlight: Full Turnkey Project Value */}
               <div className="p-3 rounded-2xl bg-gradient-to-r from-brand-950 via-brand-900 to-sky-950 text-white shadow-card flex items-center justify-between relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-sky-500/10 rounded-full blur-xl pointer-events-none" />
 
                 <div>
                   <span className="text-[8.5px] uppercase font-black tracking-wider text-sky-300 block">
-                    Net Effective Customer Outlay
+                    Total Turnkey Project Amount (Inc. Taxes)
                   </span>
                   <span className="text-[7.5px] text-slate-300 block mt-0.5">
-                    Actual net out-of-pocket investment post central subsidy credit
+                    Complete EPC supply, installation, testing &amp; DISCOM net-metering
                   </span>
-                  <div className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 text-[7px] text-eco-300 font-bold">
+                  <div className="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/10 text-[7px] text-eco-300 font-bold">
                     <span>Payback Period: ~{paybackYears} Years</span>
                   </div>
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-xl font-black text-white tracking-tight block">
-                    {formatCurrency(netPayable)}
+                  <span className="text-2xl font-black text-white tracking-tight block">
+                    {formatCurrency(totalGross)}
                   </span>
                   <span className="text-[7.5px] text-eco-400 font-bold block">
-                    &#10003; Turnkey Inclusive
+                    &#10003; Full Project Value
                   </span>
                 </div>
               </div>
+
+              {/* Supporting Card: Central CFA Subsidy & Post-Subsidy Outlay */}
+              {subsidy > 0 && (
+                <div className="p-2.5 rounded-2xl bg-gradient-to-r from-solar-subtle via-amber-50 to-solar-subtle border border-solar-border shadow-xs flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <img 
+                      src={EMBLEMS.pmSuryaGhar} 
+                      alt="PM Surya Ghar" 
+                      className="h-8 object-contain shrink-0" 
+                    />
+                    <div>
+                      <span className="text-[9px] font-black text-amber-950 uppercase block">
+                        PM Surya Ghar: Central Govt. CFA
+                      </span>
+                      <span className="text-[7.5px] text-amber-800 font-medium block">
+                        Direct Benefit Transfer (DBT) to client bank post meter sync
+                      </span>
+                      <span className="text-[7.5px] text-brand-900 font-extrabold mt-0.5 block">
+                        Effective Outlay Post-Subsidy: {formatCurrency(netPayable)}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <span className="text-xs font-black text-solar-amber block">
+                      - {formatCurrency(subsidy)}
+                    </span>
+                    <span className="text-[6.5px] text-amber-700 font-bold uppercase block">
+                      Govt. Subsidy
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
